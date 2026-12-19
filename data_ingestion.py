@@ -9,7 +9,7 @@ pd.set_option("display.width", 200)
 RAW_FOLDER = "data/raw"
 
 # Step 1: find all CSV files in the raw folder
-files = sorted(glob.glob(os.path.join(RAW_FOLDER, "*.csv")))
+files = sorted(glob.glob(os.path.join(RAW_FOLDER, "[0-9][0-9]_*.csv")))
 print("Files found:", len(files))
 
 if len(files) == 0:
