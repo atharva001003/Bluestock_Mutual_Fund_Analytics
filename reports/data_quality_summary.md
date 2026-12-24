@@ -29,3 +29,8 @@ Convert dates, standardise column names, align fund house names, handle any orph
 - Code-to-fund mismatch: only 118632 (Nippon India Large Cap) refers to the same fund family as fund_master (API: Direct plan; master: Regular plan).
 - The other 5 codes return different funds (125497 -> SBI Small Cap Direct, 119551 -> Aditya Birla Banking & PSU Debt, 120503 -> Axis ELSS, 119092 -> HDFC Money Market, 120841 -> Quant Mid Cap).
 - Conclusion: fund_master/nav_history codes are practice-dataset codes, not reliable real AMFI codes. Analysis will use nav_history.csv. Raised with PM.
+
+## NAV anchor check (code 125497)
+- nav_history shows ~746-756 in Oct 2024; the project PDF states ~892.45 for HDFC Top 100 (125497).
+- The live API returns ~214 for the same code (SBI Small Cap). All three disagree.
+- Conclusion: nav_history is simulated; use it only for relative analysis, not as real prices.
